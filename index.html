@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Learn Mandarin by Ear</title>
+  <meta name="description" content="Free audio-first Mandarin Chinese course: listen, recall out loud, train your ear for the tones, and review with spaced repetition.">
+  <link rel="stylesheet" href="app/style.css?v=3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#c8102e">
+  <link rel="icon" type="image/png" href="app/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+</head>
+<body>
+  <main>
+    <!-- First run -->
+    <section id="setup" class="view" hidden>
+      <header class="brand">
+        <h1>Learn Mandarin by Ear</h1>
+        <p class="brand-he" lang="zh">用耳朵学中文</p>
+        <p class="muted">Listen. Recall out loud. Hear every tone. No reading needed.</p>
+      </header>
+      <div class="card">
+        <div id="existing" hidden>
+          <h2>Who's learning?</h2>
+          <div id="profileList" class="stack-buttons"></div>
+          <p class="divider-label">or add a new learner</p>
+        </div>
+        <label class="field">Your name
+          <input id="nameInput" type="text" autocomplete="given-name" maxlength="30">
+        </label>
+        <p>Mandarin words never change for men and women: <span lang="zh">我很累</span>, I'm tired, is the same whoever says it. Even he and she sound the same. Pick the voice you want to answer with: Li Ming's or Wang Fang's. You hear both either way.</p>
+        <fieldset class="field partner" hidden>
+          <legend>Who will you mostly talk to?</legend>
+          <label class="check"><input type="radio" name="partner" value="male" checked> A man (also the form for a group or someone you don't know)</label>
+          <label class="check"><input type="radio" name="partner" value="female"> A woman</label>
+        </fieldset>
+        <p>Which voice should give your answers?</p>
+        <div class="row">
+          <button class="big" data-gender="male">Li Ming (a man's voice)</button>
+          <button class="big" data-gender="female">Wang Fang (a woman's voice)</button>
+        </div>
+        <p class="muted small">No password needed. Your name is just for greetings; your progress is saved automatically.</p>
+        <details id="haveLink" class="small">
+          <summary>Already learning on another device?</summary>
+          <p>Type the name at the end of your personal link (it is under More › Offline &amp; sync › Your link, for example <i>dana-k3f9</i>), or paste the whole link. Your progress comes with it.</p>
+          <div class="row">
+            <input id="linkName" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="your-link-name" aria-label="The name in your personal link">
+            <button id="openLink">Open</button>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Words: audio flashcards with spaced repetition -->
+    <section id="words" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Words">
+        <button role="tab" data-pane="learn">Learn</button>
+        <button role="tab" data-pane="roots">Families</button>
+        <button role="tab" data-pane="progress">Progress</button>
+      </nav>
+      <div class="pane" data-pane="roots" role="tabpanel" hidden>
+        <p class="eyebrow">Words · how Chinese builds words</p>
+        <h1 class="next-title">Word families</h1>
+        <p class="small">Most Chinese words are two characters, and each one means something. <span lang="zh">电</span> is electric: <span lang="zh">电话</span>, electric speech, is a phone; <span lang="zh">电影</span>, electric shadows, a film; <span lang="zh">电视</span>, electric seeing, television. <span lang="zh">车</span> is a vehicle: <span lang="zh">火车</span>, a fire cart, is a train. Learn the character and you can guess the word. Tap a word to hear it. A word that belongs to a family also shows it when you tap it in the follow-along text.</p>
+        <div id="rootList" class="root-list"></div>
+      </div>
+      <div class="pane" data-pane="learn" role="tabpanel">
+        <p class="eyebrow"><button id="whoName" class="link who" title="Switch learner" aria-label="Switch learner"></button> · <span id="statStreak">0</span>-day streak</p>
+        <h1 class="next-title" id="nextUp"></h1>
+        <div class="stats">
+          <div><b id="statDue">0</b><span>reviews due</span></div>
+          <div><b id="statNew">0</b><span>new words</span></div>
+          <div><b id="statLearned">0</b><span>learned</span></div>
+        </div>
+        <button id="start" class="primary start">▶&nbsp; Start</button>
+        <div class="row split">
+          <button id="startReview">Review only</button>
+          <button id="startNew">New words only</button>
+        </div>
+        <p id="estimate" class="muted small center"></p>
+        <!-- Today: what to do next, in order, so the app never asks "where do I start?" -->
+        <div id="today" class="card today">
+          <div class="today-head">
+            <h2 class="card-title">Today</h2>
+            <button id="openGuide" class="link" type="button">How to use this app</button>
+          </div>
+          <ol id="todaySteps" class="today-steps"></ol>
+        </div>
+        <button id="statusChip" class="chip" type="button"></button>
+        <p id="voiceInfo" class="muted small"></p>
+        <p id="offlineNudge" class="muted small center" hidden><span id="offlineNudgeText"></span> <button id="offlineNudgeBtn" class="link">Download for offline</button></p>
+
+        <h2 class="card-title section-title">All words</h2>
+        <div id="wordsHome">
+          <div id="vocabPanel">
+            <input id="vocabSearch" type="search" placeholder="Search words" aria-label="Search words">
+            <div class="row tight">
+              <label class="check"><input id="vocabLearned" type="checkbox"> Learned only</label>
+              <label class="check"><input id="vocabRom" type="checkbox"> Pinyin</label>
+            </div>
+            <div id="vocabList"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pane" data-pane="progress" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">Practice</h2>
+          <div id="activity" class="activity"></div>
+          <p id="totals" class="muted small"></p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Units</h2>
+          <p class="legend small"><i class="mastered"></i> mastered <i class="known"></i> known <i class="learning"></i> learning · ✓ talk lesson done</p>
+          <div id="units"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Talk: Pimsleur-style lessons -->
+    <section id="talk" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Talk lessons by level">
+        <button role="tab" data-pane="A1">A1 · Beginner</button>
+        <button role="tab" data-pane="A2">A2 · Elementary</button>
+      </nav>
+      <p class="eyebrow">Talk · <span id="statTalk">0</span> lessons done</p>
+      <h1 class="next-title" id="talkNext"></h1>
+      <p id="talkScene" class="muted"></p>
+      <button id="startTalk" class="primary start">▶&nbsp; Start lesson</button>
+      <p id="talkEstimate" class="muted small center"></p>
+
+      <div class="pane" data-pane="A1" role="tabpanel"><div id="lessonListA1"></div></div>
+      <div class="pane" data-pane="A2" role="tabpanel" hidden><div id="lessonListA2"></div></div>
+    </section>
+
+    <!-- Song: learn lyrics -->
+    <section id="song" class="view" hidden>
+      <h1>Song</h1>
+      <p class="muted small">Learn a song line by line: its key words, each line built from the end, then "what comes next?", then the whole song spoken. Then sing along. These are chants written for this course, a children's song everyone in China knows and a Psalm, free for everyone to sing.</p>
+      <label class="check"><input id="songRom" type="checkbox" checked> Show pinyin and meaning</label>
+      <p id="songIntro" class="muted small" hidden>No songs yet.</p>
+      <div id="songList"></div>
+    </section>
+
+    <!-- Letters: the script, as flashcards with spaced repetition -->
+    <section id="letters" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Letters">
+        <button role="tab" data-pane="learn">Learn</button>
+        <button role="tab" data-pane="sounds">Sounds</button>
+        <button role="tab" data-pane="tones">Tones</button>
+        <button role="tab" data-pane="read">Read</button>
+        <button role="tab" data-pane="progress">Progress</button>
+      </nav>
+      <div class="pane" data-pane="learn" role="tabpanel">
+        <p class="eyebrow">Letters · pinyin and the tones</p>
+        <h1 class="next-title" id="lettersNext"></h1>
+        <div class="stats">
+          <div><b id="statLettersDue">0</b><span>reviews due</span></div>
+          <div><b id="statLettersNew">0</b><span>new sounds</span></div>
+          <div><b id="statLettersLearned">0</b><span>learned</span></div>
+        </div>
+        <button id="startLetters" class="primary start">▶&nbsp; Start</button>
+        <div class="row split">
+          <button id="startLettersReview">Review only</button>
+          <button id="startLettersNew">New sounds only</button>
+        </div>
+        <p id="lettersEstimate" class="muted small center"></p>
+        <p class="muted small">Chinese characters don't show how a word sounds. <b>Pinyin</b> does: the official spelling of Chinese in Latin letters, with a mark for the tone (<span class="tc-1">ā</span> <span class="tc-2">á</span> <span class="tc-3">ǎ</span> <span class="tc-4">à</span>). It is in every dictionary and on every phone keyboard. But many letters don't sound the way English reads them: q is like ch, x like sh, c like ts. This tab teaches them. The four tones come first, then the first sounds (b p m f … zh ch sh r), then the endings (ai, ang, iao…). Each pops up big while you hear it in a key word, with what to do with your mouth. Two cards each: <i>How do you say this?</i> for reading, <i>Which spelling makes this sound?</i> for writing. Turn on <b>Auto</b> to listen hands-free. <b>Tones</b> has the tone chart and the rules for tones that change. <b>Read</b> gives you phrases you already know by ear, in characters, to read aloud. There is also a <a href="printables/alphabet.html">printable pinyin chart</a>.</p>
+
+        <h2 class="card-title section-title">All of pinyin</h2>
+        <div id="lettersHome">
+          <div id="letterPanel">
+            <div id="letterList"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Sounds: flashcards for the sound each letter makes -->
+      <div class="pane" data-pane="sounds" role="tabpanel" hidden>
+        <p class="eyebrow">Letters · the sound each one makes</p>
+        <h1 class="next-title">Pinyin sounds</h1>
+        <button id="startSounds" class="primary start">▶&nbsp; Start</button>
+        <p id="soundStats" class="muted small center"></p>
+        <p class="muted small">A pinyin spelling comes up. Say how it sounds, then tap the card to turn it over: you see the sound, hear it in a key word and another word, and rate yourself <b>Again</b> or <b>Got it</b>. Each round brings a few new ones and more of the ones you missed. The character that has the sound stands out in each word (the <span lang="zh">中</span> in <span lang="zh">中国</span> for zh) and lights up while it is said: tap it or a word to hear it again. The list below has every sound: tap a row to hear it, or press <b>Practise</b> to go through one group.</p>
+        <h2 class="card-title section-title">All sounds</h2>
+        <div id="soundList"></div>
+      </div>
+      <!-- Tones: the four tones, the chart, words that differ only in tone, and the tone changes -->
+      <div class="pane" data-pane="tones" role="tabpanel" hidden>
+        <p class="eyebrow">Letters · the tones</p>
+        <h1 class="next-title">The four tones</h1>
+        <p class="small">Every syllable of Mandarin has a tone: the way your voice moves while you say it. The same sounds with another tone are another word. Pinyin shows the tone with a mark over the vowel, and here every syllable is in its tone's colour:</p>
+        <ol class="small tone-key">
+          <li class="tc-1"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 3 H22"/></svg><b>1st · ā · high and level.</b> <span class="muted">Hold one high note: <span lang="zh">妈</span> mā, mother.</span></li>
+          <li class="tc-2"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8.5 L22 3"/></svg><b>2nd · á · rising.</b> <span class="muted">Like a surprised “what?”: <span lang="zh">麻</span> má, hemp.</span></li>
+          <li class="tc-3"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 11 Q8 17 13 14.5 Q18 12 22 5.5"/></svg><b>3rd · ǎ · low.</b> <span class="muted">Down to the bottom of your voice, rising again only at the end: <span lang="zh">马</span> mǎ, horse.</span></li>
+          <li class="tc-4"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 3 L22 14"/></svg><b>4th · à · falling.</b> <span class="muted">Sharp, from high to low, like a firm “no!”: <span lang="zh">骂</span> mà, to scold.</span></li>
+          <li class="tc-0"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M10 9.5 H14"/></svg><b>Light · a · no tone.</b> <span class="muted">Short and soft, with no mark: <span lang="zh">吗</span> ma, the question word.</span></li>
+        </ol>
+        <p class="small">Learn every word with its tone from day one. Draw the tone in the air with your hand as you say it: it helps more than you would think.</p>
+        <button id="startReadTone" class="primary start">▶&nbsp; Practise: read the tone marks</button>
+        <p id="readToneStats" class="muted small center"></p>
+        <h2 class="card-title section-title">The tone chart</h2>
+        <p class="muted small">The same syllable in each tone. Tap a word to hear it and see it taken apart.</p>
+        <div id="toneChart" class="tone-chart"></div>
+        <div id="toneDetail" class="card tone-detail" hidden></div>
+        <h2 class="card-title section-title">Only the tone is different</h2>
+        <div id="toneSets"></div>
+        <h2 class="card-title section-title">Tones that change</h2>
+        <p class="muted small">Next to each other, a few tones change. The recordings say them the changed way, so listen for it.</p>
+        <div id="toneChanges"></div>
+      </div>
+      <!-- Read: phrases already known by ear, in characters -->
+      <div class="pane" data-pane="read" role="tabpanel" hidden>
+        <p class="eyebrow">Letters · reading what you can already say</p>
+        <h1 class="next-title" id="readNext"></h1>
+        <div class="stats">
+          <div><b id="statReadDue">0</b><span>reviews due</span></div>
+          <div><b id="statReadNew">0</b><span>ready to read</span></div>
+          <div><b id="statReadDone">0</b><span>reading</span></div>
+        </div>
+        <button id="startRead" class="primary start">▶&nbsp; Start</button>
+        <p id="readEstimate" class="muted small center"></p>
+        <p class="muted small">You see a phrase you have already learned by ear, written in characters only, no pinyin. Read it aloud, then pick what it means: the app checks your answer, plays the phrase and lights it up word by word. The shortest phrases come first. What you read correctly comes back after a few days, then weeks; a miss comes back tomorrow.</p>
+      </div>
+      <div class="pane" data-pane="progress" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">Letters</h2>
+          <p id="letterTotals" class="muted small"></p>
+          <p class="legend small"><i class="mastered"></i> mastered <i class="known"></i> known <i class="learning"></i> learning</p>
+          <div id="letterUnits"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listen: ear training and new sentences, where the app checks the answer -->
+    <section id="ear" class="view" hidden>
+      <p class="eyebrow">Listen · the app checks every answer</p>
+      <h1>Train your ear</h1>
+      <!-- Mandarin has no him-or-her forms: kept for the engine, never shown -->
+      <div class="card" hidden>
+        <h2 class="card-title">To him or to her?</h2>
+        <p class="small">A phrase plays. Is it said to a man or to a woman?</p>
+        <div id="earGenderStats" class="drill-stats"></div>
+        <button id="startEarGender" class="primary wide-btn">▶&nbsp; Start · 15 questions</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Hear the tone</h2>
+        <p class="small">The most important practice for Mandarin. A word plays, in one of the two voices. Name its tone; name both tones of a two-syllable word; or pick which of two to four words it was, when only the tone is different (<span lang="zh">买</span> mǎi, to buy; <span lang="zh">卖</span> mài, to sell). Then hear it again, side by side with the others.</p>
+        <div id="earToneStats" class="drill-stats"></div>
+        <button id="startEarTone" class="primary wide-btn">▶&nbsp; Start · 20 questions</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Tricky sounds</h2>
+        <p class="small">Pairs that sound alike to an English ear: zh or z (<span lang="zh">知</span> zhī, <span lang="zh">资</span> zī), q or ch, x or sh, u or ü (<span lang="zh">路</span> lù, a road; <span lang="zh">绿</span> lǜ, green), -n or -ng, and b or p, with or without a puff of air. Which one did you hear?</p>
+        <div id="earSoundStats" class="drill-stats"></div>
+        <button id="startEarSound" class="primary wide-btn">▶&nbsp; Start · 20 questions</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">New sentences</h2>
+        <p class="small">Sentences you have never heard, built from words you know. Listen, then pick the meaning. They are not in the lessons, so you have to understand them, not remember them.</p>
+        <p id="sentenceStats" class="muted small"></p>
+        <button id="startSentences" class="primary wide-btn">▶&nbsp; Start · 10 sentences</button>
+      </div>
+    </section>
+
+    <!-- More: settings, offline & sync, help -->
+    <section id="more" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="More">
+        <button role="tab" data-pane="settings">Settings</button>
+        <button role="tab" data-pane="sync">Offline &amp; sync</button>
+        <button role="tab" data-pane="help">Help</button>
+      </nav>
+      <div class="pane" data-pane="settings" role="tabpanel">
+        <div class="card">
+          <h2 class="card-title">Settings</h2>
+          <label class="field">My answers in the voice of
+            <select id="setGender"><option value="male">Li Ming</option><option value="female">Wang Fang</option></select>
+          </label>
+          <label class="field" hidden>I'm talking to
+            <select id="setPartner"><option value="male">A man</option><option value="female">A woman</option></select>
+          </label>
+          <label class="field">Chinese voice for words
+            <select id="setVoice">
+              <option value="male">Li Ming only</option>
+              <option value="female">Wang Fang only</option>
+              <option value="both">Both: hear each phrase in both voices</option>
+            </select>
+          </label>
+          <label class="check"><input id="setNative" type="checkbox"> Play native speaker recordings when there is one <span id="nativeCount" class="muted small"></span></label>
+          <label class="field">Chinese speaking speed <output id="rateVal"></output>
+            <input id="setRate" type="range" min="0.5" max="1.2" step="0.05">
+          </label>
+          <label class="field">Thinking pause <output id="pauseVal"></output>
+            <input id="setPause" type="range" min="2" max="10" step="1">
+          </label>
+          <label class="check"><input id="setMic" type="checkbox"> Check my answer with the microphone <span id="micNote" class="muted small"></span></label>
+          <label class="check"><input id="setHands" type="checkbox"> Auto mode for words: mark every card OK and keep going</label>
+          <label class="check"><input id="setFollow" type="checkbox"> Follow along: show the characters and the pinyin as they're spoken, word by word</label>
+          <label class="check"><input id="setPeek" type="checkbox"> Show pinyin during sessions</label>
+          <div class="row">
+            <button id="testVoice">Test voice</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Learner</h2>
+          <div class="row">
+            <button id="importBtn">Restore from a file</button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="row">
+            <button id="switchUser" class="ghost">Switch learner</button>
+            <button id="reset" class="ghost danger">Reset progress</button>
+          </div>
+        </div>
+      </div>
+      <div class="pane" data-pane="sync" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">This device</h2>
+          <div class="row">
+            <button id="installBtn" class="primary" hidden>Install app</button>
+            <button id="offlineBtn" hidden>Download for offline</button>
+          </div>
+          <p id="offlineStatus" class="muted small"></p>
+          <p id="installHint" class="muted small" hidden>To install, open the browser menu (⋮) and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Your link</h2>
+          <p class="small">Open your personal link on any device to be you there. Your progress syncs live between all of them, nothing to set up.</p>
+          <p class="my-link"><a id="myLink" target="_blank" rel="noopener"></a></p>
+          <div class="row">
+            <button id="copyLink">Copy</button>
+            <button id="qrLink">Show QR code</button>
+            <button id="syncBtn">Sync now</button>
+          </div>
+          <div id="myQR" class="qr" hidden></div>
+          <p id="syncStatus" class="muted small"></p>
+        </div>
+        <details class="card">
+          <summary class="card-title">Backup file</summary>
+          <p class="small">Your progress is already synced. A file is a spare copy, or a way to move progress to a different name.</p>
+          <div class="row">
+            <button id="exportBtn">Back up now</button>
+          </div>
+          <div id="backupHelp" class="small" hidden>
+            <p><b>Saved <span id="backupFile"></span></b> to your Downloads.</p>
+          </div>
+        </details>
+      </div>
+      <div class="pane" data-pane="help" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">How to use this app</h2>
+          <p class="small">Every day press <b>Start</b> on Words (about 15 minutes). After each unit, do its <b>Talk</b> lesson. From week two add five minutes of <b>Letters</b>. Use <b>Listen</b> when you have spare minutes. The <b>Today</b> card on Words always says what's next.</p>
+          <button id="openGuide2" type="button">Show the short guide</button>
+        </div>
+        <div class="card">
+          <h2 class="card-title">How it works</h2>
+          <p class="small"><b>Words</b> is audio flashcards with spaced repetition. Every phrase has two cards: <i>What does this mean?</i> trains your ear, <i>How do you say…?</i> trains your mouth. Each card comes back just before you'd forget it. Rate it Again, Good or Easy; <b>Auto</b> hides the buttons, marks everything OK and keeps going. <b>I know this</b> skips a phrase for a week. <b>Learn</b> next to a unit in the list starts that unit now (and the daily Start carries on with it); <b>Replay</b> runs a finished unit again as practice, without changing when its words come back.</p>
+          <p class="small"><b>Letters</b> teaches pinyin, the spelling of Chinese sounds in Latin letters, and the four tones. <b>Letters › Tones</b> has the tone chart, words that differ only in tone, and the rules for tones that change next to each other. <b>Letters › Sounds</b> is quick flashcards for the sounds. <b>Letters › Read</b> shows phrases you already know by ear, in characters, to read aloud.</p>
+          <p class="small"><b>Listen</b> is practice the app marks for you. <i>Hear the tone</i> trains your ear for the four tones, one syllable and two at a time. <i>Tricky sounds</i> plays one of two words that sound alike to an English ear. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
+          <p class="small"><b>Words › Families</b> shows families of words that share a character: 电 electric in 电话 (a phone) and 电影 (a film), 车 a vehicle in 火车 (a train) and 出租车 (a taxi).</p>
+          <p class="small"><b>Song</b> teaches a song line by line, by ear, then links to it sung. A song's key words also join Words.</p>
+          <p class="small"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 20–30 minutes, no buttons needed:</p>
+          <ol class="small">
+            <li><b>Opening conversation</b> between Li Ming and Wang Fang at natural speed. Just listen.</li>
+            <li><b>Breakdown and reverse building.</b> Each line is explained and built from its last piece backwards, so the rhythm and the tones come out right.</li>
+            <li><b>Anticipation.</b> You're asked to say a line or its meaning before you hear the answer. Use the pause.</li>
+            <li><b>Graduated recall.</b> Lines come back at growing intervals through the lesson, and a few from the previous lesson return at the start of the next.</li>
+            <li><b>Closing conversation</b> at natural speed. Notice how much more you catch.</li>
+          </ol>
+          <h3 class="card-title" style="margin-top:12px">Learning Mandarin fast</h3>
+          <ul class="small">
+            <li><b>The tone is part of the word.</b> mā is mother, mǎ a horse. Learn every word with its tone, never without. Exaggerate them at first: high, rising, low, falling.</li>
+            <li><b>Draw the tones.</b> Move your hand with your voice: flat, up, down low, down. It sounds silly and it works.</li>
+            <li><b>Always out loud.</b> Whispering or thinking the answer doesn't build the mouth memory you'll need.</li>
+            <li><b>Read pinyin the Chinese way.</b> q is like ch, x like sh, c like ts, z like ds, and zh, ch, sh are said with the tongue curled back. The Letters tab has them all.</li>
+            <li><b>Ears before mouth.</b> Understanding comes first; that's why the meaning card comes before the speaking card. Do <i>Hear the tone</i> a few minutes every day.</li>
+            <li><b>15 minutes every day</b> beats 2 hours on Sunday. Keep the streak.</li>
+            <li><b>Use it immediately.</b> Say today's phrases to a Chinese speaker, a friend, or yourself in the mirror.</li>
+          </ul>
+          <h3 class="card-title" style="margin-top:12px">The voices</h3>
+          <p class="small">The voices are Microsoft's Mandarin computer voices, Yunyang (Li Ming here) and Xiaoxiao (Wang Fang). They are clear and say the tones well, but they are not people. Recordings by Chinese speakers replace them phrase by phrase as they come in: turn on <b>Play native speaker recordings</b> in Settings.</p>
+          <p class="muted small">Keys: <kbd>1</kbd> Again · <kbd>2</kbd> Good · <kbd>3</kbd> Easy · <kbd>N</kbd> next · <kbd>K</kbd> know it · <kbd>A</kbd> auto · <kbd>V</kbd> voice · <kbd>R</kbd> replay · <kbd>Space</kbd> pause · <kbd>Esc</kbd> end</p>
+        </div>
+        <p class="center small muted"><span id="appVersion"></span> · <button id="checkUpdate" class="link">Check for updates</button> <span id="updateStatus"></span></p>
+      </div>
+    </section>
+
+    <!-- Session (shared by Words and Talk) -->
+    <section id="session" class="view" hidden>
+      <div class="session-bar">
+        <button id="stop" class="icon" aria-label="End session" title="End session (Esc)">✕</button>
+        <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+        <button id="autoBtn" class="icon wide" title="Auto: mark everything OK and keep going (A)" aria-pressed="false">Auto</button>
+        <button id="voiceBtn" class="icon wide" title="Switch voice (V)">Voice</button>
+        <button id="pause" class="icon" aria-label="Pause" title="Pause (Space)">⏸</button>
+      </div>
+      <p id="unit" class="muted small center"></p>
+      <div class="stage">
+        <div id="orb" data-stage="listen" aria-live="polite">
+          <span class="icon" aria-hidden="true"></span>
+          <span id="orbLabel">Listen</span>
+        </div>
+        <div id="glyph" class="glyph" data-stage="listen" hidden>
+          <span id="glyphText" class="char" lang="zh"></span>
+          <span id="glyphLabel" class="label">Listen</span>
+        </div>
+        <p id="prompt" class="prompt follow"></p>
+        <div id="lyric" class="lyric follow" hidden>
+          <p id="lyricTh" class="lyric-th" lang="zh"></p>
+          <p id="lyricRom" class="lyric-rom"></p>
+        </div>
+        <p id="peek" class="peek"></p>
+        <p id="readText" class="read-text" lang="zh" hidden></p>
+        <div id="reveal" class="reveal" hidden></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div id="choices" class="choices" hidden></div>
+        <p class="links">
+          <button id="knowLink" class="link">I know this</button>
+          <button id="replay" class="link">Replay</button>
+          <button id="nextLink" class="link">Next ▸</button>
+        </p>
+        <p id="count" class="muted small center"></p>
+      </div>
+      <div id="grades" class="bottombar grades" hidden>
+        <button data-grade="again">Again</button>
+        <button data-grade="good" class="primary">Good</button>
+        <button data-grade="easy">Easy</button>
+      </div>
+      <details id="sessionWordsBox" class="card">
+        <summary id="sessionWordsTitle">Word list</summary>
+        <div id="sessionWords"></div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Letter card: one letter from the list, enlarged, with its details -->
+  <div id="letterCard" class="sheet follow" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="cardName">
+      <button id="cardClose" class="icon sheet-close" aria-label="Close">✕</button>
+      <div class="card-glyph-wrap"><span id="cardGlyph" class="card-glyph" lang="zh"></span></div>
+      <p id="cardName" class="card-name"></p>
+      <p id="cardDesc" class="muted"></p>
+      <p id="cardExample" class="card-example" hidden></p>
+      <div id="cardTones" class="card-tones" hidden></div>
+      <div class="row">
+        <button id="cardPrev" class="icon" aria-label="Previous letter">‹</button>
+        <button id="cardPlay" class="primary grow">▶&nbsp; Play</button>
+        <button id="cardNext" class="icon" aria-label="Next letter">›</button>
+      </div>
+    </div>
+  </div>
+
+  <nav id="tabbar" class="tabbar" hidden>
+    <button data-tab="words"><span aria-hidden="true">≡</span>Words</button>
+    <button data-tab="talk"><span aria-hidden="true">❝</span>Talk</button>
+    <button data-tab="ear"><span aria-hidden="true">∿</span>Listen</button>
+    <button data-tab="song"><span aria-hidden="true">♪</span>Song</button>
+    <button data-tab="letters"><span aria-hidden="true" class="tab-tone">ā</span>Letters</button>
+    <button data-tab="more"><span aria-hidden="true">⋯</span>More</button>
+  </nav>
+  <!-- How to use: shown once after setup, and from Words (How to use this app) and More › Help -->
+  <div id="guide" class="sheet" hidden>
+    <div class="sheet-card guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <button id="guideClose" class="icon sheet-close" aria-label="Close">✕</button>
+      <p class="eyebrow">How to use this app</p>
+      <h2 id="guideTitle">Fifteen minutes a day, out loud</h2>
+      <ol class="guide-steps">
+        <li><b>Every day: Words.</b> Press <b>Start</b>. You hear a phrase, say it out loud, then rate how it went. Each phrase comes back just before you'd forget it. About 15 minutes.</li>
+        <li><b>After each unit: Talk.</b> Once you've learned a unit's words, its Talk lesson puts them in a real conversation. 20 to 30 minutes, no buttons needed: good for a walk or a drive.</li>
+        <li><b>From day one: the tones.</b> Five minutes a day of <b>Listen › Hear the tone</b>, and the <b>Letters</b> tab for pinyin (how q, x, zh and the rest sound). The tones are what makes Mandarin understood: train your ear for them early.</li>
+        <li><b>When you have spare minutes: Listen.</b> Quick practice the app marks for you.</li>
+      </ol>
+      <p class="small">That's all you need. Word families, Progress and Settings are there when you're curious. The <b>Today</b> card on Words always says what to do next.</p>
+      <p class="small muted">Say everything out loud, even when you're not sure. Mistakes are how it sticks.</p>
+      <button id="guideDone" class="primary wide-btn">Got it</button>
+    </div>
+  </div>
+
+  <!-- Word card: a tapped word's meaning and where it comes from (app/etymology.js) -->
+  <div id="wordCard" class="word-card" role="dialog" aria-label="About this word" hidden>
+    <button id="wordCardClose" class="icon wc-close" aria-label="Close">✕</button>
+    <div id="wordCardBody"></div>
+  </div>
+
+  <script src="app/pinyin.js?v=3"></script>
+  <script src="app/lang.js?v=3"></script>
+  <script src="app/course.js?v=3"></script>
+  <script src="app/dialogues.js?v=3"></script>
+  <script src="app/songs.js?v=3"></script>
+  <script src="app/letters.js?v=3"></script>
+  <script src="app/audio-manifest.js?v=3"></script>
+  <script src="app/audio-timing.js?v=3"></script>
+  <script src="app/native-audio.js?v=3"></script>
+  <script src="app/etymology.js?v=3"></script>
+  <script src="app/lexicon.js?v=3"></script>
+  <script src="app/tones.js?v=3"></script>
+  <script src="app/drills.js?v=3"></script>
+  <script src="app/app.js?v=3"></script>
+</body>
+</html>

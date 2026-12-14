@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinyin chart</title>
+  <style>
+    /* A printable chart, made from app/letters.js so it always matches the app. One page per part. */
+    :root { --ink: #121a2b; --muted: #55607a; --line: #d5dcea; --blue: #c8102e; --stone: #0f7a6c; --t1: #d62f2f; --t2: #1d8a3a; --t3: #1f5fd0; --t4: #8a3cc0; --t0: #7d7470; --paper: #ffffff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.6rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    h2 { font-size: 1.15rem; margin: 28px 0 10px; border-bottom: 2px solid var(--blue); padding-bottom: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .cell { border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 8px; text-align: center; break-inside: avoid; }
+    .glyph { font-family: system-ui, sans-serif; font-size: 3rem; line-height: 1.1; font-weight: 700; }
+    .initial .glyph { color: var(--blue); }
+    .final .glyph, .special .glyph { color: var(--stone); }
+    .tone1 .glyph { color: var(--t1); } .tone2 .glyph { color: var(--t2); } .tone3 .glyph { color: var(--t3); } .tone4 .glyph { color: var(--t4); } .tone0 .glyph { color: var(--t0); }
+    .special .glyph { font-size: 1.6rem; padding: 10px 0; }
+    [lang="zh"] { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+    .name { font-weight: 600; margin-top: 2px; }
+    .sound { color: var(--muted); font-size: .85rem; }
+    .ex { font-size: .85rem; margin-top: 4px; }
+    .ex span[lang] { font-weight: 600; }
+    .tip { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
+    .print { font: inherit; border: 1px solid var(--blue); color: var(--blue); background: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    footer { color: var(--muted); font-size: .8rem; margin-top: 32px; }
+    @media print {
+      main { padding: 0; max-width: none; }
+      .print, .back { display: none; }
+      h2 { break-after: avoid; }
+      section { break-before: page; }
+      section:first-of-type { break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← Back to the app</a></p>
+    <h1>Mandarin: pinyin and the tones</h1>
+    <p class="sub">How pinyin sounds: the four tones, the first sounds (initials, in red) and the endings (finals, in green), each with a key word and another example. <button class="print" onclick="print()">Print</button></p>
+    <div id="chart"></div>
+    <footer>Learn Mandarin by Ear · CC BY-SA 4.0</footer>
+  </main>
+  <script src="../app/pinyin.js"></script>
+  <script src="../app/lang.js"></script>
+  <script src="../app/letters.js"></script>
+  <script>
+    const parts = [
+      { title: 'The four tones', keys: /^tones$/, tip: 'Every syllable has a tone, and the tone is part of the word: mā mother, má hemp, mǎ horse, mà to scold. Two third tones in a row: the first is said as a second (nǐ hǎo is said ní hǎo).' },
+      { title: 'First sounds (initials)', keys: /^(lips|back|curl)$/, tip: 'b d g are p t k with no puff of air; p t k have a strong puff. q is like ch, x like sh, j like j, all smiling with the tongue down. zh ch sh r are said with the tongue curled back. z is ds, c is ts.' },
+      { title: 'Endings (finals)', keys: /^(simple|special|compound|nasal)$/, tip: 'ü is ee with round lips (written u after j q x y). e alone is uh. After z c s and zh ch sh r, i is a buzz, not ee. ian is yen, ui is way, iu is yo, un is wun.' },
+    ];
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const chart = document.getElementById('chart');
+    for (const part of parts) {
+      const sec = el('section');
+      sec.append(el('h2', null, part.title));
+      const grid = el('div', 'grid');
+      for (const g of window.LETTERS.groups.filter(g => part.keys.test(g.key))) {
+        for (const it of g.items) {
+          const c = el('div', 'cell ' + it.kind + (it.kind === 'tone' ? ' tone' + it.tone : ''));
+          const glyph = el('div', 'glyph', it.th); 
+          const nm = el('div', 'name'); const nz = el('span', null, it.name); nz.lang = 'zh'; nm.append(nz, ` ${it.rom}`);
+          c.append(glyph, nm, el('div', 'sound', it.sound));
+          if (it.example) {
+            const ex = el('div', 'ex');
+            const he = el('span', null, it.example.th); he.lang = 'zh';
+            ex.append(he, ` ${it.example.rom}, ${it.example.en}`);
+            c.append(ex);
+          }
+          grid.append(c);
+        }
+      }
+      sec.append(grid, el('p', 'tip', part.tip));
+      chart.append(sec);
+    }
+  </script>
+</body>
+</html>
