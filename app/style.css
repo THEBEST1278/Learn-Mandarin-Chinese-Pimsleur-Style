@@ -644,3 +644,9 @@ p > span[lang="sw"] { white-space: nowrap; }
 .letter-glyph.cls-t3, .glyph-text.cls-t3 { color: var(--t3); } .letter-glyph.cls-t4, .glyph-text.cls-t4 { color: var(--t4); }
 .letter-glyph.cls-t0, .glyph-text.cls-t0 { color: var(--t0); }
 .card-glyph.cls-t1 { border-color: var(--t1); } .card-glyph.cls-t2 { border-color: var(--t2); } .card-glyph.cls-t3 { border-color: var(--t3); } .card-glyph.cls-t4 { border-color: var(--t4); }
+
+/* ---------- Anki deck note on the Words home ---------- */
+.anki-nudge { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 10px 12px 10px 16px; }
+.anki-nudge[hidden] { display: none; }
+.anki-nudge p { margin: 0; flex: 1; }
+.anki-nudge button.link { padding: 2px 6px; min-height: 0; color: var(--muted); text-decoration: none; }
