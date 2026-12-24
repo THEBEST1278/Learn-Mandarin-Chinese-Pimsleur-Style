@@ -382,7 +382,7 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `dc78c0509e` | 我是学生。 | wǒ shì xué sheng. | I'm a student |  |
 | `4c33e0ceb6` | 我在学中文。 | wǒ zài xué zhōng wén. | I'm learning Chinese |  |
 | `26f379c0a6` | 你好！你叫什么名字？ | nǐ hǎo! nǐ jiào shén me míng zi? | conversation: Hello! What's your name? |  |
-| `6328d49c03` | 我叫安娜。你呢？ | wǒ jiào ān nà. nǐ ne? | conversation: My name is {David/Anna}. And you? |  |
+| `6328d49c03` | 我叫安娜。你呢？ | wǒ jiào ān nà. nǐ ne? | conversation: My name is Anna. And you? |  |
 | `27b4012d76` | 我叫王芳。你是哪国人？ | wǒ jiào wáng fāng. nǐ shì nǎ guó rén? | conversation: My name is Wang Fang. Where are you from? |  |
 | `afef3e3ae3` | 我是美国人。我在学中文。 | wǒ shì měi guó rén. wǒ zài xué zhōng wén. | conversation: I'm American. I'm learning Chinese. |  |
 | `a06f642c74` | 你的中文很好！ | nǐ de zhōng wén hěn hǎo! | conversation: Your Chinese is very good! |  |
