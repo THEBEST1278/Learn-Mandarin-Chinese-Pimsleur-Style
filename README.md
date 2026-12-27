@@ -117,7 +117,7 @@ app/dialogues.js        a conversation for each unit's Talk lesson
 app/lexicon.js          the meaning of each word, for the word card
 app/letters.js          pinyin and the four tones, for the Letters tab
 app/tones.js            the tone chart, tone sets, tone changes and sound pairs
-app/drills.js           new sentences for Listen › New sentences
+app/drills.js           sentences for Listen: New sentences, Build, Fill in the blank, Write what you hear
 app/etymology.js        how characters are built, and the word families (Words › Families)
 app/songs.js            the songs
 app/native-audio.js     which phrases have native recordings (written by tools/add_native.py)
