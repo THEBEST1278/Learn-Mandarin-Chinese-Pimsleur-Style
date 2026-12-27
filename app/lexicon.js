@@ -541,3 +541,31 @@ return {
 };
 })();
 if (typeof module !== "undefined") module.exports = window.LEXICON;
+
+// Words of the short texts (texts.js).
+Object.assign(window.LEXICON, {
+  "宝贝": { en: "darling, dear", match: ["dear"] },
+  "为": { en: "for", match: ["for"] },
+  "康复": { en: "to recover, get well", match: ["get well"] },
+  "早日": { en: "soon", match: ["soon"] },
+  "祝": { en: "to wish", match: [] },
+  "雨下": { en: "(it) rains", match: [] },
+  "后": { en: "after, in (a time from now)", match: ["in"] },
+  "咖啡馆": { en: "a café", match: ["café"] },
+  "丽丽": { en: "Lili (a name)", match: [] },
+  "有一天": { en: "one day", match: ["one day"] },
+  "突然": { en: "suddenly", match: ["suddenly"] },
+  "钱包": { en: "a wallet", match: ["wallet"] },
+  "男人": { en: "a man", match: ["a man"] },
+  "是的": { en: "yes", match: ["yes"] },
+  "最后": { en: "in the end", match: ["in the end"] },
+  "市场": { en: "the market", match: ["the market"] },
+  "面包": { en: "bread", match: ["bread"] },
+  "鸡蛋": { en: "eggs", match: ["eggs"] },
+  "西红柿": { en: "tomatoes", match: ["tomatoes"] },
+  "中": { en: "in the middle of (营业中: open)", match: [] },
+  "营业": { en: "to be open for business", match: ["open"] },
+  "休息": { en: "to rest, closed", match: ["closed"] },
+  "博物馆": { en: "a museum", match: ["museum"] },
+  "菜": { en: "food, a dish", match: ["food"] },
+});

@@ -1,6 +1,6 @@
 # Phrases to record: female voice
 
-For a woman: these are the forms a woman says. 0 of 773 recorded so far.
+For a woman: these are the forms a woman says. 0 of 803 recorded so far.
 
 How to record: a quiet room, phone about a hand's width from your mouth, normal everyday speed. Say each phrase once, the way you would in real life. Leave about half a second of silence before and after.
 
@@ -963,3 +963,38 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `3e45064825` | 春 | chūn | name of un (letter) |  |
 | `be9cb728a5` | 问 | wèn | example for un: to ask |  |
 | `7720f8ea0a` | 黄 | huáng | name of uang (letter) |  |
+
+## Short texts
+
+| File name | Chinese | Pronunciation | Meaning | Recorded |
+|---|---|---|---|---|
+| `e1cb603b63` | 营业中 | yíng yè zhōng | Signs in town: Open |  |
+| `376d416983` | 今天休息 | jīn tiān xiū xi | Signs in town: Closed today |  |
+| `9fbc355290` | 洗手间 | xǐ shǒu jiān | Signs in town: Toilet |  |
+| `680e85baf2` | 你好！我叫安娜。 | nǐ hǎo! wǒ jiào ān nà. | Anna introduces herself: Hello! My name is Anna. |  |
+| `f862479086` | 我住在北京。 | wǒ zhù zài běi jīng. | Anna introduces herself: I live in Beijing. |  |
+| `97114aefc2` | 我三十岁，我是老师。 | wǒ sān shí suì, wǒ shì lǎo shī. | Anna introduces herself: I'm thirty, and I'm a teacher. |  |
+| `766c059f65` | 我结婚了，有两个孩子。 | wǒ jié hūn le, yǒu liǎng gè hái zi. | Anna introduces herself: I'm married and I have two children. |  |
+| `c7caca3f0d` | 请去市场。 | qǐng qù shì chǎng. | A shopping list: Please go to the market. |  |
+| `36e9a7784e` | 我们需要面包、牛奶和鸡蛋。 | wǒ men xū yào miàn bāo, niú nǎi hé jī dàn. | A shopping list: We need bread, milk and eggs. |  |
+| `9d78cc1452` | 还要两斤西红柿。 | hái yào liǎng jīn xī hóng shì. | A shopping list: And a kilo of tomatoes. |  |
+| `7b3e459df5` | 不要买鱼，太贵了。 | bú yào mǎi yú, tài guì le. | A shopping list: Don't buy fish: it's too expensive. |  |
+| `33c04da0a2` | 谢谢！晚上见。 | xiè xie! wǎn shang jiàn. | A shopping list: Thank you! See you this evening. |  |
+| `56b7bda1a6` | 你好！我现在在上海。 | nǐ hǎo! wǒ xiàn zài zài shàng hǎi. | A message from Shanghai: Hi! I'm in Shanghai now. |  |
+| `e289e70140` | 我第一次来这里，很漂亮。 | wǒ dì yī cì lái zhè lǐ, hěn piào liang. | A message from Shanghai: This is my first time here, and it's very beautiful. |  |
+| `c07acaa6f0` | 昨天我去了博物馆。 | zuó tiān wǒ qù le bó wù guǎn. | A message from Shanghai: Yesterday I went to the museum. |  |
+| `b42466f1b9` | 菜很好吃，也很便宜。 | cài hěn hǎo chī, yě hěn pián yi. | A message from Shanghai: The food is very good, and it's cheap. |  |
+| `9ae7acd6ac` | 明天下雨，所以我在酒店。 | míng tiān xià yǔ, suǒ yǐ wǒ zài jiǔ diàn. | A message from Shanghai: Tomorrow it will rain, so I'm staying at the hotel. |  |
+| `c7fe089e1c` | 我想你！ | wǒ xiǎng nǐ! | A message from Shanghai: I miss you! |  |
+| `6e40beadae` | 你好，宝贝！你今天怎么样？ | nǐ hǎo, bǎo bèi! nǐ jīn tiān zěn me yàng? | A message from Grandma: Hello, my dear! How are you today? |  |
+| `b273c29387` | 妈妈说你发烧了。 | mā ma shuō nǐ fā shāo le. | A message from Grandma: Your mum says you have a fever. |  |
+| `ecf84e414b` | 多喝茶，多睡觉。 | duō hē chá, duō shuì jiào. | A message from Grandma: Drink tea and sleep a lot. |  |
+| `c388c8b2fa` | 明天不要去上班。 | míng tiān bú yào qù shàng bān. | A message from Grandma: Don't go to work tomorrow. |  |
+| `d9e308fa4f` | 我为你祷告。 | wǒ wèi nǐ dǎo gào. | A message from Grandma: I'm praying for you. |  |
+| `e6cf626ba5` | 祝你早日康复！愿上帝祝福你！ | zhù nǐ zǎo rì kāng fù! yuàn shàng dì zhù fú nǐ! | A message from Grandma: Get well soon. God bless you! |  |
+| `82d20e824b` | 有一天，丽丽去市场。 | yǒu yì tiān, lì lì qù shì chǎng. | The lost wallet: One day Li Li went to the market. |  |
+| `a2ecac7c70` | 突然，她说："我的钱包在哪里？" | tū rán, tā shuō: wǒ de qián bāo zài nǎ lǐ? | The lost wallet: Suddenly she said: “Where is my wallet?” |  |
+| `7fd7050a5a` | 她很担心。 | tā hěn dān xīn. | The lost wallet: She was very worried. |  |
+| `dc6272af21` | 一个男人说："这是你的钱包吗？" | yí gè nán rén shuō: zhè shì nǐ de qián bāo ma? | The lost wallet: A man said: “Is this your wallet?” |  |
+| `0c6cba84cd` | "是的！谢谢！"丽丽说。 | shì de! xiè xie! lì lì shuō. | The lost wallet: “Yes! Thank you!” said Li Li. |  |
+| `18eac2d8a7` | 最后她很开心。"感谢上帝！" | zuì hòu tā hěn kāi xīn. gǎn xiè shàng dì! | The lost wallet: In the end she was happy. “Thank God!” |  |

@@ -1,6 +1,6 @@
 # Phrases to record: male voice
 
-For a man: these are the forms a man says. 0 of 773 recorded so far.
+For a man: these are the forms a man says. 0 of 787 recorded so far.
 
 How to record: a quiet room, phone about a hand's width from your mouth, normal everyday speed. Say each phrase once, the way you would in real life. Leave about half a second of silence before and after.
 
@@ -963,3 +963,22 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `3e45064825` | 春 | chūn | name of un (letter) |  |
 | `be9cb728a5` | 问 | wèn | example for un: to ask |  |
 | `7720f8ea0a` | 黄 | huáng | name of uang (letter) |  |
+
+## Short texts
+
+| File name | Chinese | Pronunciation | Meaning | Recorded |
+|---|---|---|---|---|
+| `e1cb603b63` | 营业中 | yíng yè zhōng | Signs in town: Open |  |
+| `376d416983` | 今天休息 | jīn tiān xiū xi | Signs in town: Closed today |  |
+| `9fbc355290` | 洗手间 | xǐ shǒu jiān | Signs in town: Toilet |  |
+| `ef3d90efbf` | 你好！对不起，我迟到了。 | nǐ hǎo! duì bu qǐ, wǒ chí dào le. | A friend who's late: Hi! Sorry, I'm late. |  |
+| `20828a0123` | 雨下得很大。 | yǔ xià de hěn dà. | A friend who's late: It's raining a lot. |  |
+| `6eb1b0803c` | 我在公交车上。 | wǒ zài gōng jiāo chē shàng. | A friend who's late: I'm on the bus. |  |
+| `f519b2f036` | 我十分钟后到咖啡馆。 | wǒ shí fēn zhōng hòu dào kā fēi guǎn. | A friend who's late: I'll be at the café in ten minutes. |  |
+| `40b2fda8fe` | 我很饿！回头见！ | wǒ hěn è! huí tóu jiàn! | A friend who's late: I'm very hungry! See you soon! |  |
+| `82d20e824b` | 有一天，丽丽去市场。 | yǒu yì tiān, lì lì qù shì chǎng. | The lost wallet: One day Li Li went to the market. |  |
+| `a2ecac7c70` | 突然，她说："我的钱包在哪里？" | tū rán, tā shuō: wǒ de qián bāo zài nǎ lǐ? | The lost wallet: Suddenly she said: “Where is my wallet?” |  |
+| `7fd7050a5a` | 她很担心。 | tā hěn dān xīn. | The lost wallet: She was very worried. |  |
+| `dc6272af21` | 一个男人说："这是你的钱包吗？" | yí gè nán rén shuō: zhè shì nǐ de qián bāo ma? | The lost wallet: A man said: “Is this your wallet?” |  |
+| `0c6cba84cd` | "是的！谢谢！"丽丽说。 | shì de! xiè xie! lì lì shuō. | The lost wallet: “Yes! Thank you!” said Li Li. |  |
+| `18eac2d8a7` | 最后她很开心。"感谢上帝！" | zuì hòu tā hěn kāi xīn. gǎn xiè shàng dì! | The lost wallet: In the end she was happy. “Thank God!” |  |
